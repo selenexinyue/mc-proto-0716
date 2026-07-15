@@ -214,6 +214,26 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;b
 .toast{position:absolute;left:50%;bottom:88px;transform:translateX(-50%) translateY(8px);background:rgba(27,24,19,.92);color:#EFE6D2;font-size:12px;padding:9px 18px;border-radius:20px;opacity:0;transition:all .25s;z-index:40;pointer-events:none;letter-spacing:1px;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .homedot{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:120px;height:4px;border-radius:3px;background:#D8D1C2;z-index:20}
+
+/* ---------- tier themes ---------- */
+body.t-xx{--gold:#8E8B83;--gold2:#CFCCC3}
+body.t-xx .hd{background:linear-gradient(160deg,#F3F2EF,#E4E3DD)}
+body.t-gb{--gold:#A5761F;--gold2:#E7C97E}
+body.t-gb .hd{background:linear-gradient(160deg,#F0E8D6,#E1CFA9)}
+body.t-zz{--gold:#C4A15C;--gold2:#E8D3A0}
+body.t-zz .hd{background:linear-gradient(160deg,#2E2822,#171310)}
+body.t-zz .uname{color:#F2E9D6}
+body.t-zz .uno{color:#9C9078}
+body.t-zz .pt b{color:#F3E7CC}
+body.t-zz .pt span{color:#8D8064}
+body.t-zz .pt+.pt:before{background:#4A4335}
+body.t-zz .goat path{stroke:#6E6146}
+body.t-zz .pill.tip{border-color:#8D8064;color:#D8BC8A}
+.tiersw{position:absolute;left:12px;bottom:12px;z-index:60;display:flex;gap:6px;align-items:center;background:rgba(20,17,13,.74);border-radius:16px;padding:5px 9px;backdrop-filter:blur(4px)}
+.tiersw>span{font-size:9px;color:#B7A985;letter-spacing:1px;margin-right:2px}
+.tsw{width:22px;height:22px;border-radius:50%;font-size:10px;color:#3A342B;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid transparent}
+.tsw.k-xx{background:#DDDBD4}.tsw.k-rx{background:#D8BC8A}.tsw.k-gb{background:#C89B3C;color:#2B230F}.tsw.k-zz{background:#171310;color:#D8BC8A;border-color:#5A4E38}
+.tsw.on{outline:2px solid #fff;outline-offset:1px}
 </style>
 </head>
 <body>
@@ -234,7 +254,7 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;b
             <div>
               <div class="uname">xinyue</div>
               <div class="uno">NO. E2026 0715 3419 5305</div>
-              <div class="pills"><span class="pill lv">绒享会员</span><span class="pill tip press" onclick="toast('完善资料可获赠积分（示意）')">完善资料赠积分</span></div>
+              <div class="pills"><span class="pill lv" id="lvpill">绒享会员</span><span class="pill tip press" onclick="toast('完善资料可获赠积分（示意）')">完善资料赠积分</span></div>
             </div>
           </div>
           <div class="pts">
@@ -530,6 +550,8 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;b
 
   </div>
 
+  <div class="tiersw"><span>等级主题</span><div class="tsw k-xx" data-k="xx" onclick="setTier('xx')">新</div><div class="tsw k-rx" data-k="rx" onclick="setTier('rx')">绒</div><div class="tsw k-gb" data-k="gb" onclick="setTier('gb')">贵</div><div class="tsw k-zz" data-k="zz" onclick="setTier('zz')">至</div></div>
+
   <!-- QR modal -->
   <div class="mask" id="qrmask" onclick="closeQR()">
     <div class="mcard" onclick="event.stopPropagation()">
@@ -569,10 +591,11 @@ function enterFx(id){
   }
   if(id==='pg-benefits'){
     setAmount(0,false);
-    setTimeout(function(){setAmount(6560,false)},80);
+    setTimeout(function(){setAmount(TIER_AMT,false)},80);
   }
 }
 /* ---- tier slider ---- */
+var TIER_AMT=6560;
 var NODES=[{p:7,a:0},{p:32,a:2000},{p:62,a:20000},{p:93,a:50000}];
 function pctToAmt(p){
   if(p<=NODES[0].p)return 0;
@@ -596,7 +619,7 @@ function amtToPct(a){
 function tierOf(a){return a<=0?0:(a<20000?1:(a<50000?2:3))}
 var TIERS=['新享会员','绒享会员','贵宾会员','至尊会员'];
 function setAmount(a,drag){
-  a=Math.max(0,Math.min(60000,Math.round(a/100)*100));
+  a=Math.max(0,Math.min(60000,drag?Math.round(a/100)*100:Math.round(a)));
   var pct=amtToPct(a),t=tierOf(a);
   var knob=document.getElementById('sknob'),fill=document.getElementById('sfill');
   if(drag){knob.classList.add('drag')}else{knob.classList.remove('drag')}
@@ -631,7 +654,7 @@ function setAmount(a,drag){
   document.querySelectorAll('.snode').forEach(function(n){
     n.addEventListener('click',function(e){e.stopPropagation();setAmount(parseInt(n.dataset.a,10),false)});
   });
-  setAmount(6560,false);
+  setAmount(TIER_AMT,false);
 })();
 function countUp(id,to,ms){
   var el=document.getElementById(id),t0=null;
@@ -662,6 +685,22 @@ function filt(chip,type){
   var d=new Date();
   document.getElementById('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
   setTimeout(clock,30000);
+})();
+
+/* ---- tier theme engine ---- */
+var TIERS_CFG={xx:{cls:'t-xx',name:'新享会员',amt:0},rx:{cls:'',name:'绒享会员',amt:6560},gb:{cls:'t-gb',name:'贵宾会员',amt:28600},zz:{cls:'t-zz',name:'至尊会员',amt:58000}};
+function setTier(k){
+  var c=TIERS_CFG[k]||TIERS_CFG.rx;if(!TIERS_CFG[k])k='rx';
+  document.body.className=c.cls;TIER_AMT=c.amt;
+  document.getElementById('lvpill').textContent=c.name;
+  setAmount(c.amt,false);
+  document.querySelectorAll('.tsw').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
+  try{history.replaceState(null,'','?tier='+k)}catch(e){}
+}
+(function(){
+  var q=(location.search.match(/tier=([a-z]+)/)||[])[1]||'rx';
+  var alias={xinxiang:'xx',rongxiang:'rx',guibin:'gb',zhizun:'zz'};
+  setTier(alias[q]||q);
 })();
 </script>
 </body>
