@@ -258,16 +258,16 @@ body.t-zz .pill.tip{border-color:#8D8064;color:#D8BC8A}
             </div>
           </div>
           <div class="pts">
-            <div class="pt press" onclick="go('pg-points')"><b>6,855</b><span>可用积分（集团通用）</span></div>
-            <div class="pt press" onclick="go('pg-points')"><b>200</b><span>下批过期积分</span></div>
-            <div class="pt press" onclick="go('pg-points')"><b>60</b><span>待生效积分</span></div>
+            <div class="pt press" onclick="go('pg-points')"><b id="ptAvail">6,855</b><span>可用积分（集团通用）</span></div>
+            <div class="pt press" onclick="go('pg-points')"><b id="ptExpire">200</b><span>下批过期积分</span></div>
+            <div class="pt press" onclick="go('pg-points')"><b id="ptPend">60</b><span>待生效积分</span></div>
           </div>
         </div>
         <div class="gcard press" onclick="go('pg-family')">
           <div class="gt"><h4>羊绒家族 · 集团会员</h4><span>查看家族资产 →</span></div>
           <div class="gline">
-            <div class="big"><b>6,855</b><span>集团积分 · 四品牌通用</span></div>
-            <div class="gmini">已同行品牌 <b>2</b> / 4<br>跨品牌通用券 <b>1</b> 张</div>
+            <div class="big"><b id="gcNum">6,855</b><span>集团积分 · 四品牌通用</span></div>
+            <div class="gmini">已同行品牌 <b id="gcJoin">2</b> / 4<br>跨品牌通用券 <b>1</b> 张</div>
           </div>
         </div>
         <div class="sec"><span>会员服务</span></div>
@@ -299,9 +299,11 @@ body.t-zz .pill.tip{border-color:#8D8064;color:#D8BC8A}
           </svg>
         </div>
         <div class="sec"><span>积分来源</span></div>
+<div id="srcList">
         <div class="srcrow press" onclick="toast('ERDOS 主牌积分明细（示意）')"><div class="bmark">ER<br>DOS</div><div class="n"><b>ERDOS 主牌（含 1980 系列）</b><span>北京SKP · 王府中环 · 微商城 等 3 笔</span><div class="bar"><i data-w="84%"></i></div></div><div class="v">6,115</div></div>
         <div class="srcrow press" onclick="toast('KIDS 积分明细（示意）')"><div class="bmark">KI<br>DS</div><div class="n"><b>erdos KIDS</b><span>国贸商城店 1 笔（正价 1 元 1 分）</span><div class="bar"><i data-w="16%"></i></div></div><div class="v">1,180</div></div>
         <div class="jnote" style="margin-top:8px">累计获取 7,355（含资料完善奖励 60）· 已使用 500 · 当前可用 6,855</div>
+</div>
         <div class="sec"><span>跨品牌通用券</span></div>
         <div class="coupon press" onclick="toast('券详情：任一品牌核销，核销一次即失效（示意）')">
           <div class="cl"><b>¥200</b><span>通用券</span></div>
@@ -309,10 +311,10 @@ body.t-zz .pill.tip{border-color:#8D8064;color:#D8BC8A}
         </div>
         <div class="sec"><span>同行旅程</span></div>
         <div class="jwrap">
-          <div class="jcard on press" onclick="go('pg-b-erdos')"><div class="jm">ERDOS</div><div class="js">2024.11 起同行 · 含1980系列<br>羊绒衫 · 手绣开衫</div><div class="jt">● 已同行</div></div>
-          <div class="jcard off press" onclick="go('pg-b-blue')"><div class="jm">BLUE</div><div class="js">CLUB BLUE 年轻系<br>首单享迎新礼</div><div class="jt">去看看 →</div></div>
-          <div class="jcard on press" onclick="go('pg-b-kids')"><div class="jm">KIDS</div><div class="js">2026.07 起同行<br>儿童羊绒开衫</div><div class="jt">● 已同行</div></div>
-          <div class="jcard off press" onclick="go('pg-b-1436')"><div class="jm">1436</div><div class="js">世界至臻羊绒<br>私享品鉴礼遇</div><div class="jt">预约品鉴 →</div></div>
+          <div class="jcard on press" id="jc-er" onclick="go('pg-b-erdos')"><div class="jm">ERDOS</div><div class="js">2024.11 起同行 · 含1980系列<br>羊绒衫 · 手绣开衫</div><div class="jt">● 已同行</div></div>
+          <div class="jcard off press" id="jc-bl" onclick="go('pg-b-blue')"><div class="jm">BLUE</div><div class="js">CLUB BLUE 年轻系<br>首单享迎新礼</div><div class="jt">去看看 →</div></div>
+          <div class="jcard on press" id="jc-ki" onclick="go('pg-b-kids')"><div class="jm">KIDS</div><div class="js">2026.07 起同行<br>儿童羊绒开衫</div><div class="jt">● 已同行</div></div>
+          <div class="jcard off press" id="jc-14" onclick="go('pg-b-1436')"><div class="jm">1436</div><div class="js">世界至臻羊绒<br>私享品鉴礼遇</div><div class="jt">预约品鉴 →</div></div>
         </div>
         <div class="jnote">「同行旅程」以品牌卡片呈现您与羊绒家族每个品牌的故事；未同行品牌展示首单礼遇入口。（原型示意，命名待定）</div>
       </div>
@@ -354,11 +356,11 @@ body.t-zz .pill.tip{border-color:#8D8064;color:#D8BC8A}
       <div class="navbar"><div class="back" onclick="back()">‹</div>积分明细<div class="capsule">●<i></i>◎</div></div>
       <div class="body">
         <div class="sum4">
-          <div class="pt"><b>6,855</b><span>可用积分</span></div>
-          <div class="pt"><b>+3,570</b><span>本月获取</span></div>
-          <div class="pt"><b>−500</b><span>本月使用</span></div>
+          <div class="pt"><b id="pdAvail">6,855</b><span>可用积分</span></div>
+          <div class="pt"><b id="pdGet">+3,570</b><span>本月获取</span></div>
+          <div class="pt"><b id="pdUse">−500</b><span>本月使用</span></div>
         </div>
-        <div class="expire press" onclick="toast('跳转积分商城（示意）')"><span>⚠ 200 积分将于 <b>07-31</b> 过期，可前往积分商城使用</span><span>去使用 ›</span></div>
+        <div class="expire press" id="expireBox" onclick="toast('跳转积分商城（示意）')"></div>
         <div class="chips">
           <div class="chip on" onclick="filt(this,'all')">全部</div>
           <div class="chip" onclick="filt(this,'plus')">获取</div>
@@ -401,10 +403,7 @@ body.t-zz .pill.tip{border-color:#8D8064;color:#D8BC8A}
     <div class="page" id="pg-orders">
       <div class="navbar"><div class="back" onclick="back()">‹</div>消费记录<div class="capsule">●<i></i>◎</div></div>
       <div class="body">
-        <div class="detrow press" onclick="toast('订单详情（示意）')"><div class="ic">ER</div><div class="m"><b>羊绒圆领针织衫<span class="tag-src">ERDOS · 北京SKP</span></b><span>2026-07-08 · 门店 · 实付 ¥2,390</span></div><div class="amt">+2,390<span style="font-size:9px;color:#98917E"> 分</span></div></div>
-        <div class="detrow press" onclick="toast('订单详情（示意）')"><div class="ic">KI</div><div class="m"><b>儿童羊绒开衫<span class="tag-src">erdos KIDS · 国贸</span></b><span>2026-07-02 · 门店 · 实付 ¥1,180</span></div><div class="amt">+1,180<span style="font-size:9px;color:#98917E"> 分</span></div></div>
-        <div class="detrow press" onclick="toast('订单详情（示意）')"><div class="ic">19</div><div class="m"><b>手绣羊绒开衫<span class="tag-src">ERDOS·1980系列 · 王府中环</span></b><span>2026-06-15 · 门店 · 实付 ¥3,280</span></div><div class="amt">+3,280<span style="font-size:9px;color:#98917E"> 分</span></div></div>
-        <div class="detrow press" onclick="toast('订单详情（示意）')"><div class="ic">ER</div><div class="m"><b>羊绒围巾<span class="tag-src">ERDOS · 官方微商城</span></b><span>2026-05-21 · 线上 · 实付 ¥890（7 折 · 2元1分）</span></div><div class="amt">+445<span style="font-size:9px;color:#98917E"> 分</span></div></div>
+        <div id="ordList"></div>
         <div class="jnote">跨品牌消费统一呈现，并标注来源品牌与渠道；点击查看单笔明细与开票（示意）。</div>
       </div>
     </div>
@@ -413,12 +412,12 @@ body.t-zz .pill.tip{border-color:#8D8064;color:#D8BC8A}
     <div class="page" id="pg-shop">
       <div class="navbar"><div class="back" onclick="back()">‹</div>积分商城<div class="capsule">●<i></i>◎</div></div>
       <div class="body">
-        <div class="sec"><span>集团积分 6,855 可用</span></div>
+        <div class="sec"><span>集团积分 <em id="shopAvail" style="font-style:normal">6,855</em> 可用</span></div>
         <div class="shopgrid">
           <div class="shopitem"><div class="shopimg">CARE SET</div><b>羊绒护理套装</b><div class="pt2">500 积分</div><div class="btn" onclick="toast('兑换成功（示意）')">兑换</div></div>
           <div class="shopitem"><div class="shopimg">¥50 COUPON</div><b>¥50 无门槛券</b><div class="pt2">1,000 积分</div><div class="btn" onclick="toast('兑换成功（示意）')">兑换</div></div>
           <div class="shopitem"><div class="shopimg">WASH</div><b>专业洗护券</b><div class="pt2">800 积分</div><div class="btn" onclick="toast('兑换成功（示意）')">兑换</div></div>
-          <div class="shopitem"><div class="shopimg">REPAIR</div><b>羊绒大衣干洗年卡</b><div class="pt2">8,000 积分</div><div class="btn line" onclick="toast('积分不足，还差 1,145 分（示意）')">兑换</div></div>
+          <div class="shopitem"><div class="shopimg">REPAIR</div><b>羊绒大衣干洗年卡</b><div class="pt2">8,000 积分</div><div class="btn line" id="shopBtn2" onclick="toast('积分不足（示意）')">兑换</div></div>
         </div>
         <div class="jnote">兑换消耗集团积分（按批次先到期先用）；实物礼品一经兑出不支持退换；电商互动积分仅限电商渠道兑换。</div>
       </div>
@@ -503,7 +502,7 @@ body.t-zz .pill.tip{border-color:#8D8064;color:#D8BC8A}
           <div class="bd">羊绒之上 · SINCE 1980<br>女士 / 男士 全品类羊绒时装（含 1980 · 奥莱系列）</div>
           <span class="lvp">绒享会员 · 绒耀汇</span>
         </div>
-        <div class="gpline"><div class="gl"><b>6,855</b><span>集团积分 · 本品牌可直接使用（20:1 抵现，限 8.8 折以上正价）</span></div><div class="btn" onclick="toast('去逛新品（示意）')">去逛逛</div></div>
+        <div class="gpline"><div class="gl"><b class="gpAvail">6,855</b><span>集团积分 · 本品牌可直接使用（20:1 抵现，限 8.8 折以上正价）</span></div><div class="btn" onclick="toast('去逛新品（示意）')">去逛逛</div></div>
         <div class="jnote">跨品牌跳转后无需重新登录，会员身份与集团积分自动同步；等级与权益按本品牌体系呈现。</div>
       </div>
     </div>
@@ -517,7 +516,7 @@ body.t-zz .pill.tip{border-color:#8D8064;color:#D8BC8A}
           <div class="bd">CLUB BLUE · 年轻一代的羊绒<br>卓越品质与高性价比</div>
           <span class="lvp">Lv-1 天空蓝 · Sky BLUE</span>
         </div>
-        <div class="gpline"><div class="gl"><b>6,855</b><span>集团积分 · 本品牌可直接使用（100 积分抵 1 元换券）</span></div><div class="btn" style="background:#1D41E8;color:#fff" onclick="toast('首单迎新礼：迎新礼券+双倍积分（示意）')">领迎新礼</div></div>
+        <div class="gpline"><div class="gl"><b class="gpAvail">6,855</b><span>集团积分 · 本品牌可直接使用（100 积分抵 1 元换券）</span></div><div class="btn" style="background:#1D41E8;color:#fff" onclick="toast('首单迎新礼：迎新礼券+双倍积分（示意）')">领迎新礼</div></div>
         <div class="jnote">您尚未在本品牌消费——完成首单即点亮"同行旅程"，并享迎新礼遇（迎新礼券 · 首单双倍积分）。</div>
       </div>
     </div>
@@ -530,7 +529,7 @@ body.t-zz .pill.tip{border-color:#8D8064;color:#D8BC8A}
           <div class="bd">童趣而温暖 · 四季羊绒童装<br>给孩子云朵般的柔软</div>
           <span class="lvp">已同行 · 国贸商城店</span>
         </div>
-        <div class="gpline"><div class="gl"><b>6,855</b><span>集团积分 · 本品牌可直接使用（按本品牌规则）</span></div><div class="btn" style="background:#C97B2E;color:#fff" onclick="toast('去逛童装新品（示意）')">去逛逛</div></div>
+        <div class="gpline"><div class="gl"><b class="gpAvail">6,855</b><span>集团积分 · 本品牌可直接使用（按本品牌规则）</span></div><div class="btn" style="background:#C97B2E;color:#fff" onclick="toast('去逛童装新品（示意）')">去逛逛</div></div>
         <div class="jnote">您为孩子的每一笔购买，同样累计集团资产——羊绒家族与您一起长大。</div>
       </div>
     </div>
@@ -543,7 +542,7 @@ body.t-zz .pill.tip{border-color:#8D8064;color:#D8BC8A}
           <div class="bd">世界至臻羊绒 · 高级时装<br>取自阿尔巴斯白山羊绒中直径 14.5μm、长度 36mm 的至臻纤维</div>
           <span class="lvp">尊享线 · 私享服务体系</span>
         </div>
-        <div class="gpline"><div class="gl"><b>6,855</b><span>集团积分 · 本品牌可用（100 积分抵 1 元换券）</span></div><div class="btn" style="background:#2E2A36;color:#E8E2F2" onclick="toast('已为您预约私享品鉴，专属顾问将致电确认（示意）')">预约品鉴</div></div>
+        <div class="gpline"><div class="gl"><b class="gpAvail">6,855</b><span>集团积分 · 本品牌可用（100 积分抵 1 元换券）</span></div><div class="btn" style="background:#2E2A36;color:#E8E2F2" onclick="toast('已为您预约私享品鉴，专属顾问将致电确认（示意）')">预约品鉴</div></div>
         <div class="jnote">1436 为集团尊享线，保留独立会员礼遇体系（含历史白金卡）；是否纳入集团积分/集团券适用范围以客户最终确认为准——原型按"纳入"示意。</div>
       </div>
     </div>
@@ -586,7 +585,7 @@ function back(){
 }
 function enterFx(id){
   if(id==='pg-family'){
-    countUp('gpnum',6855,700);
+    countUp('gpnum',CUR.avail,700);
     document.querySelectorAll('#pg-family .bar i').forEach(function(b){b.style.width='0';setTimeout(function(){b.style.width=b.dataset.w},60)});
   }
   if(id==='pg-benefits'){
@@ -687,12 +686,92 @@ function filt(chip,type){
   setTimeout(clock,30000);
 })();
 
+
+/* ---- tier persona engine ---- */
+function R(n){return n.toLocaleString('en-US')}
+function srcRow(mk,nm,sub,val,bar){return '<div class="srcrow press" onclick="toast(\''+nm+' 积分明细（示意）\')"><div class="bmark">'+mk+'</div><div class="n"><b>'+nm+'</b><span>'+sub+'</span><div class="bar"><i data-w="'+bar+'" style="width:'+bar+'"></i></div></div><div class="v">'+R(val)+'</div></div>'}
+function ordRow(r){return '<div class="detrow press" onclick="toast(\'订单详情（示意）\')"><div class="ic">'+r[0]+'</div><div class="m"><b>'+r[1]+'<span class="tag-src">'+r[2]+'</span></b><span>'+r[3]+'</span></div><div class="amt">+'+R(r[4])+'<span style="font-size:9px;color:#98917E"> 分</span></div></div>'}
+function pdRow(r){var neg=r[4]<0;return '<div class="detrow" data-t="'+(neg?'minus':'plus')+'"><div class="ic">'+r[0]+'</div><div class="m"><b>'+r[1]+'<span class="tag-src">'+r[2]+'</span></b><span>'+r[3]+'</span></div><div class="amt'+(neg?' minus':'')+'">'+(neg?'\u2212':'+')+R(Math.abs(r[4]))+'</div></div>'}
+var OD={
+ zs:['ER','羊绒圆领针织衫','ERDOS · 北京SKP','2026-07-08 · 门店 · 实付 ¥2,390',2390],
+ kd:['KI','儿童羊绒开衫','erdos KIDS · 国贸','2026-07-02 · 门店 · 实付 ¥1,180',1180],
+ sx:['19','手绣羊绒开衫','ERDOS·1980系列 · 王府中环','2026-06-15 · 门店 · 实付 ¥3,280',3280],
+ wj:['ER','羊绒围巾','ERDOS · 官方微商城','2026-05-21 · 线上 · 实付 ¥890（7 折 · 2元1分）',445],
+ bl:['BL','圆领羊绒衫','BLUE ERDOS · 三里屯','2026-04-05 · 门店 · 实付 ¥1,860',1860],
+ dy:['ER','双面羊绒大衣','ERDOS · 北京SKP','2026-03-18 · 门店 · 实付 ¥12,800',12800],
+ tz:['19','羊绒西装套装','ERDOS·1980系列 · 王府中环','2025-11-20 · 门店 · 实付 ¥8,900',8900],
+ pj:['14','山羊绒披肩','1436 · 国贸精品店','2026-02-14 · 门店 · 实付 ¥15,800',15800],
+ gd:['ER','高定双面大衣','ERDOS · 北京SKP','2025-12-08 · 门店 · 实付 ¥25,800',25800]};
+var JS_={
+ erOn:['2024.11 起同行 · 含1980系列<br>羊绒衫 · 手绣开衫','● 已同行',1],
+ erOff:['开启你的第一件羊绒<br>新会员迎新礼遇','去看看 →',0],
+ blOn:['2026.04 起同行<br>圆领羊绒衫','● 已同行',1],
+ blOff:['CLUB BLUE 年轻系<br>首单享迎新礼','去看看 →',0],
+ kiOn:['2026.07 起同行<br>儿童羊绒开衫','● 已同行',1],
+ kiOff:['四季羊绒童装<br>首单享迎新礼','去看看 →',0],
+ qOn:['2026.02 起同行<br>山羊绒披肩','● 已同行',1],
+ qOff:['世界至臻羊绒<br>私享品鉴礼遇','预约品鉴 →',0]};
+var PERSONA={
+ xx:{avail:60,expire:0,pend:0,join:0,get:'+60',use:'0',
+  src:[],tot:'累计获取 60（资料完善奖励）· 已使用 0 · 当前可用 60；完成首笔消费后，将按品牌展示积分来源。',
+  orders:[],points:[['ER','完善资料奖励','绒耀汇','2026-07-10 · 会员资料补全',60]],
+  j:{er:'erOff',bl:'blOff',ki:'kiOff',q:'qOff'},exp:'暂无即将过期的积分批次'},
+ rx:{avail:6855,expire:200,pend:60,join:2,get:'+3,570',use:'\u2212500',
+  src:[['ER<br>DOS','ERDOS 主牌（含 1980 系列）','北京SKP · 王府中环 · 微商城 等 3 笔',6115,'84%'],['KI<br>DS','erdos KIDS','国贸商城店 1 笔（正价 1 元 1 分）',1180,'16%']],
+  tot:'累计获取 7,355（含资料完善奖励 60）· 已使用 500 · 当前可用 6,855',
+  orders:[OD.zs,OD.kd,OD.sx,OD.wj],
+  points:[['ER','消费获取','ERDOS · 北京SKP','2026-07-08 · 羊绒圆领针织衫',2390],['KI','消费获取','erdos KIDS · 国贸','2026-07-02 · 儿童羊绒开衫',1180],['◎','积分商城兑换','集团积分','2026-07-05 · 羊绒护理套装',-500],['19','消费获取','ERDOS·1980系列 · 王府中环','2026-06-15 · 手绣羊绒开衫',3280],['ER','完善资料奖励','绒耀汇','2026-06-12 · 会员资料补全',60]],
+  j:{er:'erOn',bl:'blOff',ki:'kiOn',q:'qOff'},exp:'⚠ 200 积分将于 <b>07-31</b> 过期，可前往积分商城使用'},
+ gb:{avail:27915,expire:500,pend:60,join:3,get:'+3,570',use:'\u2212500',
+  src:[['ER<br>DOS','ERDOS 主牌（含 1980 系列）','北京SKP · 王府中环 等 5 笔',27815,'90%'],['BL','BLUE ERDOS','三里屯店 1 笔',1860,'6%'],['KI<br>DS','erdos KIDS','国贸商城店 1 笔',1180,'4%']],
+  tot:'累计获取 30,915（含资料完善奖励 60）· 已使用 3,000 · 当前可用 27,915',
+  orders:[OD.zs,OD.kd,OD.sx,OD.wj,OD.bl,OD.dy,OD.tz],
+  points:[['ER','消费获取','ERDOS · 北京SKP','2026-07-08 · 羊绒圆领针织衫',2390],['KI','消费获取','erdos KIDS · 国贸','2026-07-02 · 儿童羊绒开衫',1180],['◎','积分商城兑换','集团积分','2026-07-05 · 会员礼遇兑换',-500],['BL','消费获取','BLUE ERDOS · 三里屯','2026-04-05 · 圆领羊绒衫',1860],['ER','消费获取','ERDOS · 北京SKP','2026-03-18 · 双面羊绒大衣',12800],['ER','完善资料奖励','绒耀汇','2026-06-12 · 会员资料补全',60]],
+  j:{er:'erOn',bl:'blOn',ki:'kiOn',q:'qOff'},exp:'⚠ 500 积分将于 <b>07-31</b> 过期，可前往积分商城使用'},
+ zz:{avail:66515,expire:1200,pend:60,join:4,get:'+3,570',use:'\u2212500',
+  src:[['ER<br>DOS','ERDOS 主牌（含 1980 系列）','北京SKP · 王府中环 等 6 笔',53615,'74%'],['14','1436','国贸精品店 1 笔',15800,'22%'],['BL','BLUE ERDOS','三里屯店 1 笔',1860,'3%'],['KI<br>DS','erdos KIDS','国贸商城店 1 笔',1180,'2%']],
+  tot:'累计获取 72,515（含资料完善奖励 60）· 已使用 6,000 · 当前可用 66,515',
+  orders:[OD.zs,OD.kd,OD.sx,OD.wj,OD.bl,OD.dy,OD.tz,OD.pj,OD.gd],
+  points:[['ER','消费获取','ERDOS · 北京SKP','2026-07-08 · 羊绒圆领针织衫',2390],['KI','消费获取','erdos KIDS · 国贸','2026-07-02 · 儿童羊绒开衫',1180],['◎','积分商城兑换','集团积分','2026-07-05 · 私享礼遇兑换',-500],['14','消费获取','1436 · 国贸精品店','2026-02-14 · 山羊绒披肩',15800],['ER','消费获取','ERDOS · 北京SKP','2025-12-08 · 高定双面大衣',25800],['ER','完善资料奖励','绒耀汇','2026-06-12 · 会员资料补全',60]],
+  j:{er:'erOn',bl:'blOn',ki:'kiOn',q:'qOn'},exp:'⚠ 1,200 积分将于 <b>07-31</b> 过期，可前往积分商城使用'}};
+var CUR=PERSONA.rx;
+function renderPersona(k){
+  var d=PERSONA[k]||PERSONA.rx;CUR=d;
+  document.getElementById('ptAvail').textContent=R(d.avail);
+  document.getElementById('ptExpire').textContent=R(d.expire);
+  document.getElementById('ptPend').textContent=R(d.pend);
+  document.getElementById('gcNum').textContent=R(d.avail);
+  document.getElementById('gcJoin').textContent=d.join;
+  document.querySelectorAll('.gpAvail').forEach(function(e){e.textContent=R(d.avail)});
+  document.getElementById('shopAvail').textContent=R(d.avail);
+  var b2=document.getElementById('shopBtn2');
+  if(d.avail>=8000){b2.className='btn';b2.setAttribute('onclick',"toast('兑换成功（示意）')")}
+  else{b2.className='btn line';b2.setAttribute('onclick',"toast('积分不足，还差 "+R(8000-d.avail)+" 分（示意）')")}
+  document.getElementById('gpnum').textContent='0';
+  document.getElementById('srcList').innerHTML=d.src.map(function(r){return srcRow(r[0],r[1],r[2],r[3],r[4])}).join('')+'<div class="jnote" style="margin-top:8px">'+d.tot+'</div>';
+  document.getElementById('ordList').innerHTML=d.orders.length?d.orders.map(ordRow).join(''):'<div class="jnote" style="margin-top:18px;text-align:center">暂无消费记录——完成首笔消费后在此呈现</div>';
+  document.getElementById('detlist').innerHTML=d.points.map(pdRow).join('');
+  var chips=document.querySelectorAll('#pg-points .chip');
+  chips.forEach(function(c,i){c.classList.toggle('on',i===0)});
+  document.getElementById('pdAvail').textContent=R(d.avail);
+  document.getElementById('pdGet').textContent=d.get;
+  document.getElementById('pdUse').textContent=d.use;
+  document.getElementById('expireBox').innerHTML='<span>'+d.exp+'</span>'+(d.expire>0?'<span>去使用 ›</span>':'');
+  [['jc-er','er'],['jc-bl','bl'],['jc-ki','ki'],['jc-14','q']].forEach(function(pr){
+    var el=document.getElementById(pr[0]),cfg=JS_[d.j[pr[1]]];
+    el.className='jcard '+(cfg[2]?'on':'off')+' press';
+    el.querySelector('.js').innerHTML=cfg[0];
+    el.querySelector('.jt').textContent=cfg[1];
+  });
+}
+
 /* ---- tier theme engine ---- */
 var TIERS_CFG={xx:{cls:'t-xx',name:'新享会员',amt:0},rx:{cls:'',name:'绒享会员',amt:6560},gb:{cls:'t-gb',name:'贵宾会员',amt:28600},zz:{cls:'t-zz',name:'至尊会员',amt:58000}};
 function setTier(k){
   var c=TIERS_CFG[k]||TIERS_CFG.rx;if(!TIERS_CFG[k])k='rx';
   document.body.className=c.cls;TIER_AMT=c.amt;
   document.getElementById('lvpill').textContent=c.name;
+  renderPersona(k);
   setAmount(c.amt,false);
   document.querySelectorAll('.tsw').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
   try{history.replaceState(null,'','?tier='+k)}catch(e){}
