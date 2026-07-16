@@ -778,8 +778,10 @@ function setTier(k){
 }
 (function(){
   var q=(location.search.match(/tier=([a-z]+)/)||[])[1]||'rx';
+  var pg=(location.search.match(/page=([a-z0-9-]+)/)||[])[1];
   var alias={xinxiang:'xx',rongxiang:'rx',guibin:'gb',zhizun:'zz'};
   setTier(alias[q]||q);
+  if(pg&&document.getElementById('pg-'+pg)){document.querySelector('.page.active').classList.remove('active');document.getElementById('pg-'+pg).classList.add('active');enterFx('pg-'+pg)}
 })();
 </script>
 </body>
