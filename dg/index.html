@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
-<title>ERDOS 导购助手 · 客户360 原型</title>
+<title>ERDOS 导购助手 · 工作台原型</title>
 <style>
 :root{
   --oat:#F1EEE7; --oat2:#E7E2D6; --paper:#FBFAF7; --ink:#1B1813; --ink2:#5C564A;
@@ -234,6 +234,98 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;b
 .toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,14px);background:rgba(27,24,19,.92);color:#F0E6CE;font-size:11px;letter-spacing:1px;border-radius:18px;padding:9px 18px;opacity:0;transition:all .28s;z-index:20;pointer-events:none;max-width:80%;text-align:center;line-height:1.6}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fnote{font-size:8.5px;color:#B3AB98;text-align:center;padding:18px 24px 8px;line-height:1.8;letter-spacing:.5px}
+/* ============ 底部 Tab 架构 ============ */
+.tablayer{position:absolute;inset:0;z-index:1}
+.tab{position:absolute;inset:0 0 58px 0;overflow-y:auto;background:var(--paper);display:none;scrollbar-width:none}
+.tab::-webkit-scrollbar{display:none}
+.tab.on{display:block}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:58px;padding-bottom:env(safe-area-inset-bottom);background:rgba(251,250,247,.97);backdrop-filter:blur(8px);border-top:1px solid #EFEAE0;display:flex;z-index:3}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:#B3AB98}
+.tb .ti{font-size:17px;line-height:1}
+.tb .tl{font-size:9.5px;letter-spacing:1px}
+.tb.on{color:var(--ink)}
+.tb.on .tl{color:var(--gold);font-weight:600}
+.page.active{z-index:6}
+.page.under{z-index:5}
+/* 首页 */
+.store{margin:8px 20px 0;display:flex;align-items:center;gap:11px}
+.store .slogo{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,#2B241A,#141210);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:Didot,serif;font-size:15px;flex-shrink:0}
+.store .snm b{font-size:13.5px;letter-spacing:1px}
+.store .snm span{font-size:9.5px;color:#98917E;display:block;margin-top:3px;letter-spacing:.5px}
+.store .qr{margin-left:auto;font-size:18px;color:#B3AB98}
+.cd{margin:16px 20px 0;display:flex;align-items:center;gap:9px}
+.cd .cdt{font-family:"Songti SC",serif;font-size:14px;letter-spacing:2px;flex-shrink:0}
+.cd .prog{flex:1;height:5px;background:var(--oat);border-radius:3px;position:relative;overflow:hidden}
+.cd .prog i{position:absolute;left:0;top:0;height:100%;width:54.84%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:3px}
+.cd .pv{font-size:9px;color:#98917E;font-family:Didot,serif;flex-shrink:0}
+.perf{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:12px 20px 0}
+.pc2{background:#fff;border:1px solid #EFEAE0;border-radius:14px;padding:14px}
+.pc2 .ph{font-size:11px;letter-spacing:1px;color:var(--ink2);font-weight:600}
+.pc2 .pbig{font-family:Didot,serif;font-size:24px;margin-top:9px}
+.pc2 .pbig s{font-size:11px;color:#A79E8B;text-decoration:none;margin-left:4px;font-family:"PingFang SC",sans-serif}
+.pc2 .psub{font-size:9px;color:#A79E8B;margin-top:5px;letter-spacing:.3px;line-height:1.6}
+.pc2 .prk{border-top:1px solid #F0EBE0;margin-top:11px;padding-top:9px;display:flex;flex-direction:column;gap:6px}
+.pc2 .prk div{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ink2)}
+.pc2 .prk b{font-family:Didot,serif;font-weight:400;color:var(--ink)}
+.onb{margin:16px 20px 0}
+.onb .oh{display:flex;align-items:center;gap:8px;font-family:"Songti SC",serif;font-size:13px;letter-spacing:2px;color:var(--ink2)}
+.onb .oh:after{content:"";flex:1;height:1px;background:var(--hair)}
+.on3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:11px}
+.on3 .oc3{background:#fff;border:1px solid #EFEAE0;border-radius:12px;padding:11px 8px;text-align:center}
+.on3 .oc3 .ol{font-size:9.5px;color:#98917E;letter-spacing:.5px}
+.on3 .oc3 .ob{font-family:Didot,serif;font-size:18px;margin-top:6px}
+.on3 .oc3 .od{font-size:8px;color:#A79E8B;margin-top:5px;letter-spacing:.3px}
+.qk{display:flex;gap:10px;padding:16px 20px 24px}
+.qk .qc{flex:1;background:#fff;border:1px solid #EFEAE0;border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer}
+.qk .qc .qi{font-size:17px}
+.qk .qc .ql{font-size:10px;color:var(--ink2);margin-top:5px;letter-spacing:.5px}
+/* 任务 */
+.tfilt{display:flex;gap:8px;padding:14px 20px 4px}
+.tkr{margin:11px 20px 0;background:#fff;border:1px solid #EFEAE0;border-radius:13px;padding:13px 15px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.tkr .tki{width:38px;height:38px;border-radius:11px;background:var(--oat);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.tkr .tkm{flex:1;min-width:0}
+.tkr .tkm b{font-size:12.5px;letter-spacing:.5px}
+.tkr .tkm .tkw{font-size:9.5px;color:#98917E;margin-top:4px;letter-spacing:.3px;line-height:1.6}
+.tkr .tkgo{font-size:10px;color:var(--gold);border:1px solid var(--gold);border-radius:12px;padding:5px 12px;flex-shrink:0;letter-spacing:.5px}
+.tkr .tkdue{font-size:8.5px;color:var(--warn);flex-shrink:0;letter-spacing:.5px}
+/* 会员分析 */
+.ment{margin:14px 20px 0;background:linear-gradient(150deg,#211C15,#141210);border-radius:14px;padding:15px 17px;display:flex;align-items:center;color:#E9DCC2;cursor:pointer}
+.ment .mel b{font-size:13px;letter-spacing:1px;color:#F3E7CC}
+.ment .mel span{font-size:9px;color:#8D8064;display:block;margin-top:4px;letter-spacing:.5px}
+.ment .men{margin-left:auto;text-align:right}
+.ment .men b{font-family:Didot,serif;font-size:23px;color:#F3E7CC;font-weight:400}
+.ment .men span{font-size:8.5px;color:#8D8064;display:block;letter-spacing:1px}
+.asset{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1px;margin:14px 20px 0;background:#EFEAE0;border:1px solid #EFEAE0;border-radius:13px;overflow:hidden}
+.asset .ac{background:#fff;padding:12px 4px;text-align:center}
+.asset .ac b{font-family:Didot,serif;font-size:17px;font-weight:400}
+.asset .ac span{font-size:8px;color:#98917E;display:block;margin-top:4px;letter-spacing:.3px}
+.lcard{margin:14px 20px 0;background:#fff;border:1px solid #EFEAE0;border-radius:14px;padding:15px 16px}
+.lcard .lh{font-size:11.5px;letter-spacing:1px;color:var(--ink2);font-weight:600;margin-bottom:12px}
+.life{display:flex;gap:5px}
+.life .lseg{flex:1;text-align:center}
+.life .lseg .lb{height:6px;border-radius:3px;background:linear-gradient(90deg,#C8A46E,#8C6F45)}
+.life .lseg .ln{font-family:Didot,serif;font-size:14px;margin-top:8px}
+.life .lseg .ll{font-size:8px;color:#98917E;margin-top:3px;letter-spacing:.3px}
+.ltv{background:linear-gradient(150deg,#2E3A46,#212A33);border-radius:12px;padding:14px;color:#DCE4EC}
+.ltv .lr{display:flex;justify-content:space-around;text-align:center}
+.ltv .lr .lc .lk{font-size:9px;color:#8FA0B0;letter-spacing:1px}
+.ltv .lr .lc .lv{font-family:Didot,serif;font-size:16px;color:#EAF1F7;margin-top:5px}
+.ltv .leq{font-size:8.5px;color:#8FA0B0;text-align:center;margin-top:10px;letter-spacing:.3px;line-height:1.6;border-top:1px solid #3A4650;padding-top:9px}
+.retain{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.retain .rc{background:#fff;border:1px solid #EFEAE0;border-radius:12px;padding:13px}
+.retain .rc .rl{font-size:9.5px;color:#98917E;letter-spacing:.3px}
+.retain .rc .rn{font-family:Didot,serif;font-size:19px;margin-top:6px}
+.retain .rc .rd{font-size:8.5px;color:#A79E8B;margin-top:4px;letter-spacing:.3px}
+/* 工具台 */
+.tgrp{margin:16px 20px 0}
+.tgrp .tgh{font-family:"Songti SC",serif;font-size:13px;letter-spacing:2px;color:var(--ink2);margin-bottom:13px}
+.ticons{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 6px}
+.tic{text-align:center;cursor:pointer}
+.tic .tii{width:46px;height:46px;border-radius:13px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
+.tic .til{font-size:9.5px;color:var(--ink2);margin-top:7px;letter-spacing:.3px}
+.tic .tii.b1{background:linear-gradient(150deg,#5B76A8,#3E5490)}
+.tic .tii.b2{background:linear-gradient(150deg,#C68B54,#A66E3C)}
+.tic .tii.b3{background:linear-gradient(150deg,#7C8DA0,#5A6E86)}
 </style>
 </head>
 <body>
@@ -241,21 +333,126 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;b
   <div class="statusbar"><span>9:41</span><span style="font-size:11px;letter-spacing:2px">5G&nbsp;&nbsp;▂▄▆&nbsp;&nbsp;▮▮▮</span></div>
   <div class="screen">
 
+  <!-- ============ 底部 Tab 层：首页 / 任务 / 会员 / 工具台 ============ -->
+  <div class="tablayer">
+
+  <!-- 首页 · 业绩看板 -->
+  <div class="tab on" id="tab-home">
+    <div class="wt" style="padding-top:12px"><div class="cap">ERDOS · GUIDE ASSISTANT</div><h1>导购工作台</h1></div>
+    <div class="store">
+      <div class="slogo">E</div>
+      <div class="snm"><b>ERDOS 北京王府井中环店</b><span>张琳 · 导购 · 2026-07-16</span></div>
+      <div class="qr press" onclick="toast('我的企微名片码（演示）')">▤</div>
+    </div>
+    <div class="kstrip" style="margin-top:14px">
+      <div class="k press" onclick="go('pg-list')"><b>128</b><span>名下会员</span></div>
+      <div class="k press" onclick="setSeg('follow');go('pg-list')"><b>6</b><span>待跟进</span></div>
+      <div class="k press" onclick="setSeg('bday');go('pg-list')"><b>3</b><span>本月生日</span></div>
+      <div class="k"><b>26</b><span>本月回访</span></div>
+    </div>
+    <div class="cd"><div class="cdt">核心数据</div><div class="prog"><i></i></div><div class="pv">当月 · 54.84%</div></div>
+    <div class="perf">
+      <div class="pc2"><div class="ph">业绩总览</div><div class="pbig">128.6<s>万元</s></div><div class="psub">目标 220 万 · 达成率 58.5%</div>
+        <div class="prk"><div><span>店铺排名</span><b>2</b></div><div><span>同城排名</span><b>7</b></div><div><span>同类排名</span><b>15</b></div></div></div>
+      <div class="pc2"><div class="ph">纳新总览</div><div class="pbig">86<s>人</s></div><div class="psub">目标 150 · 达成率 57.3%</div>
+        <div class="prk"><div><span>店铺排名</span><b>3</b></div><div><span>同城排名</span><b>9</b></div><div><span>同类排名</span><b>18</b></div></div></div>
+    </div>
+    <div class="onb"><div class="oh">老新非业绩</div>
+      <div class="on3">
+        <div class="oc3"><div class="ol">老会员</div><div class="ob">92.4</div><div class="od">万元 · 71.8%</div></div>
+        <div class="oc3"><div class="ol">新会员</div><div class="ob">24.7</div><div class="od">万元 · 19.2%</div></div>
+        <div class="oc3"><div class="ol">非会员</div><div class="ob">11.5</div><div class="od">万元 · 9.0%</div></div>
+      </div></div>
+    <div class="qk">
+      <div class="qc press" onclick="go('pg-list')"><div class="qi">👥</div><div class="ql">会员列表</div></div>
+      <div class="qc press" onclick="switchTab('task')"><div class="qi">📋</div><div class="ql">今日任务</div></div>
+      <div class="qc press" onclick="switchTab('tools')"><div class="qi">🧰</div><div class="ql">工具台</div></div>
+    </div>
+    <div class="fnote">演示数据 · 业绩/纳新为门店口径，会员与跨品牌资产为集团口径</div>
+  </div>
+
+  <!-- 任务 · 导购任务列表 -->
+  <div class="tab" id="tab-task">
+    <div class="navbar">任务</div>
+    <div class="tfilt"><div class="fc on">当月</div><div class="fc">当季</div><div class="fc">当年</div><div class="fc">自定义</div></div>
+    <div class="tkr press" onclick="openM(0)"><div class="tki">🎂</div><div class="tkm"><b>王婉宁 · 生日关怀</b><div class="tkw">绒耀汇贵宾本月生日 · 生日礼券已备，邀约到店</div></div><div class="tkdue">明日到期</div></div>
+    <div class="tkr press" onclick="openM(4)"><div class="tki">🔁</div><div class="tkm"><b>陈之瑶 · 复购提醒</b><div class="tkw">首购未复购 90 天 · 建议唤回券触达</div></div><div class="tkdue">3 天</div></div>
+    <div class="tkr press" onclick="openM(0)"><div class="tki">🧣</div><div class="tkm"><b>王婉宁 · 新品邀约</b><div class="tkw">水纹围巾新色到店 · 匹配「常购围巾」客群</div></div><div class="tkgo">去处理</div></div>
+    <div class="tkr press" onclick="toast('7 位会员券到期提醒 · 批量触达（演示）')"><div class="tki">🎫</div><div class="tkm"><b>7 位会员 · 券到期提醒</b><div class="tkw">名下礼券将于 07-31 到期 · 批量提醒</div></div><div class="tkgo">去处理</div></div>
+    <div class="fnote">演示数据 · 任务由系统按会员标签与生命周期自动生成</div>
+  </div>
+
+  <!-- 会员 · 会员分析看板 -->
+  <div class="tab" id="tab-member">
+    <div class="navbar">会员</div>
+    <div class="ment press" onclick="go('pg-list')"><div class="mel"><b>会员列表</b><span>搜索 · 筛选 · 存为分组 · 进入客户 360</span></div><div class="men"><b>128</b><span>名下会员 ›</span></div></div>
+    <div class="lcard"><div class="lh">会员资产</div>
+      <div class="asset">
+        <div class="ac"><b>128</b><span>我的会员</span></div><div class="ac"><b>2</b><span>我的小组</span></div><div class="ac"><b>34</b><span>企微新增</span></div><div class="ac"><b>3</b><span>企微删除</span></div>
+        <div class="ac"><b>9</b><span>本月纳新</span></div><div class="ac"><b>12</b><span>本月新增</span></div><div class="ac"><b>86</b><span>本年新增</span></div><div class="ac"><b>6</b><span>待跟进</span></div>
+      </div></div>
+    <div class="lcard"><div class="lh">会员生命周期分布</div>
+      <div class="life">
+        <div class="lseg"><div class="lb" style="opacity:.38"></div><div class="ln">18</div><div class="ll">注册</div></div>
+        <div class="lseg"><div class="lb" style="opacity:.62"></div><div class="ln">44</div><div class="ll">活跃</div></div>
+        <div class="lseg"><div class="lb"></div><div class="ln">39</div><div class="ll">成熟</div></div>
+        <div class="lseg"><div class="lb" style="opacity:.72"></div><div class="ln">19</div><div class="ll">保持</div></div>
+        <div class="lseg"><div class="lb" style="opacity:.32"></div><div class="ln">8</div><div class="ll">休眠</div></div>
+      </div></div>
+    <div class="lcard"><div class="lh">会员生命周期价值 LTV</div>
+      <div class="ltv">
+        <div class="lr"><div class="lc"><div class="lk">LTV</div><div class="lv">¥18,600</div></div><div class="lc"><div class="lk">ARPU</div><div class="lv">¥6,200</div></div><div class="lc"><div class="lk">LT</div><div class="lv">3.0 年</div></div></div>
+        <div class="leq">LTV = ARPU × LT　｜　客单价 ¥2,480 = 件单价 ¥1,240 × 连带率 2.0</div>
+      </div></div>
+    <div class="lcard"><div class="lh">会员留存及复购</div>
+      <div class="retain">
+        <div class="rc"><div class="rl">年留存人数</div><div class="rn">104</div><div class="rd">年留存率 81.3% · 同比 +2.1%</div></div>
+        <div class="rc"><div class="rl">年复购人数</div><div class="rn">73</div><div class="rd">年复购率 57.0% · 同比 +3.4%</div></div>
+      </div></div>
+    <div class="fnote">演示数据 · 会员资产与生命周期为集团口径</div>
+  </div>
+
+  <!-- 工具台 · 工具箱 -->
+  <div class="tab" id="tab-tools">
+    <div class="navbar">工具台</div>
+    <div class="tgrp"><div class="tgh">订单助手</div>
+      <div class="ticons">
+        <div class="tic press" onclick="toast('订单查询（演示）')"><div class="tii b1">🔍</div><div class="til">订单查询</div></div>
+        <div class="tic press" onclick="toast('购物体验评价（演示）')"><div class="tii b1">📝</div><div class="til">购物体验评价</div></div>
+        <div class="tic press" onclick="toast('穿着体验评价（演示）')"><div class="tii b1">👗</div><div class="til">穿着体验评价</div></div>
+      </div></div>
+    <div class="tgrp"><div class="tgh">营销助手</div>
+      <div class="ticons">
+        <div class="tic press" onclick="toast('导购送券：请先在会员列表中选择会员')"><div class="tii b2">🎁</div><div class="til">导购送券</div></div>
+        <div class="tic press" onclick="toast('会员券核销（演示）')"><div class="tii b2">✅</div><div class="til">会员券核销</div></div>
+        <div class="tic press" onclick="toast('会员券统计（演示）')"><div class="tii b2">📊</div><div class="til">会员券统计</div></div>
+        <div class="tic press" onclick="toast('企微群发（演示）')"><div class="tii b2">💬</div><div class="til">企微群发</div></div>
+        <div class="tic press" onclick="toast('朋友圈发布（演示）')"><div class="tii b2">📣</div><div class="til">朋友圈发布</div></div>
+        <div class="tic press" onclick="toast('预约管理（演示）')"><div class="tii b2">📅</div><div class="til">预约管理</div></div>
+        <div class="tic press" onclick="toast('货找人：按单品匹配目标客群（演示）')"><div class="tii b2">🎯</div><div class="til">货找人</div></div>
+      </div></div>
+    <div class="tgrp"><div class="tgh">知识库</div>
+      <div class="ticons">
+        <div class="tic press" onclick="toast('话术库 & 群素材库（演示）')"><div class="tii b3">📚</div><div class="til">话术库&素材</div></div>
+        <div class="tic press" onclick="toast('营销资料库（演示）')"><div class="tii b3">🗂️</div><div class="til">营销资料库</div></div>
+        <div class="tic press" onclick="toast('AI 产品知识库（演示）')"><div class="tii b3">🧠</div><div class="til">AI产品知识库</div></div>
+      </div></div>
+    <div class="fnote">演示数据 ·「货找人」为人货匹配反向入口，与客户 360「为TA推荐」互补</div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tb on" id="tbb-home" onclick="switchTab('home')"><div class="ti">⌂</div><div class="tl">首页</div></div>
+    <div class="tb" id="tbb-task" onclick="switchTab('task')"><div class="ti">☑</div><div class="tl">任务</div></div>
+    <div class="tb" id="tbb-member" onclick="switchTab('member')"><div class="ti">👤</div><div class="tl">会员</div></div>
+    <div class="tb" id="tbb-tools" onclick="switchTab('tools')"><div class="ti">▦</div><div class="tl">工具台</div></div>
+  </div>
+  </div><!-- /tablayer -->
+
   <!-- ============ 页1 · 会员列表 ============ -->
-  <div class="page active" id="pg-list">
+  <div class="page" id="pg-list">
+    <div class="navbar"><div class="back" onclick="back()">‹</div>会员列表</div>
     <div class="body" id="listbody">
-      <div class="wt">
-        <div class="cap">ERDOS · GUIDE ASSISTANT</div>
-        <h1>导购工作台</h1>
-        <div class="who">张琳 · ERDOS 北京王府井中环店 · <b>2026-07-16</b></div>
-      </div>
-      <div class="kstrip">
-        <div class="k"><b>128</b><span>名下会员</span></div>
-        <div class="k"><b>6</b><span>待跟进</span></div>
-        <div class="k"><b>3</b><span>本月生日</span></div>
-        <div class="k"><b>26</b><span>本月回访</span></div>
-      </div>
-      <div class="search press" onclick="toast('搜索会员（演示）')">⌕&nbsp;&nbsp;姓名 / 手机号 / 会员号</div>
+      <div class="search press" onclick="toast('搜索会员（演示）')" style="margin-top:8px">⌕&nbsp;&nbsp;姓名 / 手机号 / 会员号</div>
       <div class="fchips">
         <div class="fc" id="fc-lv" onclick="tgFilter('lv')">贵宾及以上</div>
         <div class="fc" id="fc-bl" onclick="tgFilter('bl')">同行 BLUE</div>
@@ -610,15 +807,22 @@ function giveCp(){toast('已赠送「'+COUPONS[CP].n+'」至王婉宁账户（�
 /* ---------- 页面/浮层 ---------- */
 function go(id){
   var cur=document.querySelector('.page.active');
-  cur.classList.remove('active');cur.classList.add('under');
-  var nx=document.getElementById(id);nx.classList.add('active');
+  if(cur){cur.classList.remove('active');cur.classList.add('under')}
+  document.getElementById(id).classList.add('active');
 }
 function back(){
   var cur=document.querySelector('.page.active');
-  cur.classList.remove('active');
+  if(cur)cur.classList.remove('active');
   var un=document.querySelector('.page.under');
   if(un){un.classList.remove('under');un.classList.add('active')}
-  else{document.getElementById('pg-list').classList.add('active')}
+}
+function switchTab(k){
+  ['home','task','member','tools'].forEach(function(x){
+    document.getElementById('tab-'+x).classList.toggle('on',x===k);
+    document.getElementById('tbb-'+x).classList.toggle('on',x===k);
+  });
+  document.querySelectorAll('.page.active,.page.under').forEach(function(p){p.classList.remove('active','under')});
+  var t=document.getElementById('tab-'+k);if(t)t.scrollTop=0;
 }
 var SHEET=null;
 function openSheet(id){
@@ -640,7 +844,10 @@ renderList();setWd('shop');renderRecs();renderOrders();renderCp();
 (function(){
   var fl=(location.search.match(/flt=([a-z,]+)/)||[])[1];
   if(fl)fl.split(',').forEach(function(k){if(F.hasOwnProperty(k))tgFilter(k)});
+  var tb=(location.search.match(/tab=(home|task|member|tools)/)||[])[1];
+  if(tb)switchTab(tb);
   var pg=(location.search.match(/page=([a-z0-9-]+)/)||[])[1];
+  if(pg==='list')go('pg-list');
   if(pg==='360'){
     document.getElementById('pg-list').classList.remove('active');
     document.getElementById('pg-list').classList.add('under');
